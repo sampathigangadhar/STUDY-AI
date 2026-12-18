@@ -1,0 +1,6 @@
+{
+  "name": "StudyAI",
+  "description": "AI-powered personalized study companion, quiz generator, flashcard studio, and adaptive study planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

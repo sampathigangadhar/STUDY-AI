@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private student account record storing authenticated profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Uploaded or pasted educational material extracted and stored for study generation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["pdf", "docx", "txt", "paste"]
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 120000
+        },
+        "wordCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "subject", "sourceType", "content", "wordCount", "createdAt", "updatedAt"]
+    },
+    "StudySummary": {
+      "title": "StudySummary",
+      "description": "AI-generated structured revision notes for a study material.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "topicOverview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "keyConcepts": {
+          "type": "array",
+          "description": "List of core concept summaries (max 25)."
+        },
+        "definitions": {
+          "type": "array",
+          "description": "List of term-definition objects (max 30)."
+        },
+        "corePrinciples": {
+          "type": "array",
+          "description": "List of core principles (max 20)."
+        },
+        "quickRevisionPoints": {
+          "type": "array",
+          "description": "Concise bullet revision takeaways (max 25)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "materialId",
+        "materialTitle",
+        "topicOverview",
+        "keyConcepts",
+        "definitions",
+        "corePrinciples",
+        "quickRevisionPoints",
+        "createdAt"
+      ]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Interactive study flashcard with topic label, difficulty level, and mastery tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "question": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard"]
+        },
+        "masteryStatus": {
+          "type": "string",
+          "enum": ["new", "review", "mastered"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "materialId",
+        "materialTitle",
+        "question",
+        "answer",
+        "topic",
+        "difficulty",
+        "masteryStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed AI-generated quiz attempt with evaluated answers, score, and weak topics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "format": {
+          "type": "string",
+          "enum": ["MCQ", "True/False", "Short Answer", "Mixed"]
+        },
+        "questionCount": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "number"
+        },
+        "weakTopics": {
+          "type": "array",
+          "description": "Topics identified as needing review (max 20)."
+        },
+        "questions": {
+          "type": "array",
+          "description": "Evaluated question and answer items (max 25)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "materialId",
+        "materialTitle",
+        "format",
+        "questionCount",
+        "correctCount",
+        "score",
+        "weakTopics",
+        "questions",
+        "createdAt"
+      ]
+    },
+    "StudySchedule": {
+      "title": "StudySchedule",
+      "description": "AI-generated 7-day adaptive study schedule with daily task completion tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "examDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "weakTopics": {
+          "type": "array",
+          "description": "Weak topics prioritized in the schedule (max 20)."
+        },
+        "days": {
+          "type": "array",
+          "description": "Seven structured daily study plan entries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "weakTopics", "days", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Root user document containing owner-only profile PII."
+    },
+    "/users/{userId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Student-uploaded or pasted study materials."
+    },
+    "/users/{userId}/summaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/StudySummary" },
+      "description": "Structured AI-generated revision summaries linked to a study material."
+    },
+    "/users/{userId}/flashcards/{flashcardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Interactive flashcards generated from study materials."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Completed quiz attempts with scores, explanations, and weak topics."
+    },
+    "/users/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/StudySchedule" },
+      "description": "Personalized 7-day adaptive study schedules."
+    }
+  }
+}
